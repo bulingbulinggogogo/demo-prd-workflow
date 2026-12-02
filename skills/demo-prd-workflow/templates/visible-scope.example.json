@@ -1,0 +1,62 @@
+{
+  "_templateNote": "Schema example only. Replace every path, SHA, source line and normal path with actual evidence. This placeholder is intentionally not a passing audit input. Stable aliases identify content; ordinary shared UI wording never decides scope.",
+  "schemaVersion": "demo-prd-visible-scope/1",
+  "baseline": {"path": "ACTUAL_BASELINE_FILE", "sha256": "ACTUAL_64_LOWERCASE_SHA256"},
+  "normalEntry": {"url": "ACTUAL_NORMAL_DEMO_ENTRY", "description": "User-authorized normal starting page and current baseline"},
+  "nodes": [
+    {
+      "id": "R-START", "kind": "route", "parentId": null,
+      "status": "included", "reasonCode": "normal_entry",
+      "reason": "This route is the normal Demo entry, without typing an internal route.",
+      "source": [{"path": "ACTUAL_SOURCE", "sha256": "ACTUAL_64_LOWERCASE_SHA256", "startLine": 1, "endLine": 2, "exactText": "ACTUAL_ENTRY_SOURCE"}],
+      "normalPath": [{"action": "entry", "target": "ACTUAL_NORMAL_DEMO_ENTRY"}],
+      "bindings": {"routeIds": ["route-start"], "artifactIds": ["CH-START", "P-START"], "moduleIds": ["M-START"], "ruleIds": ["G-START", "RULE-START"], "figureIds": ["FIG-START"], "wordAnchors": ["ACTUAL_WORD_BOOKMARK"]}
+    },
+    {
+      "id": "C-HELP", "kind": "control", "parentId": "R-START",
+      "status": "included", "reasonCode": "normal_entry",
+      "reason": "The visible help control opens the existing modal through a normal click.",
+      "source": [{"path": "ACTUAL_SOURCE", "sha256": "ACTUAL_64_LOWERCASE_SHA256", "startLine": 3, "endLine": 4, "exactText": "ACTUAL_HELP_EVENT"}],
+      "normalPath": [{"action": "entry", "target": "ACTUAL_NORMAL_DEMO_ENTRY"}],
+      "bindings": {"controlIds": ["help-control"]}
+    },
+    {
+      "id": "S-HELP-MODAL", "kind": "surface", "parentId": "R-START",
+      "status": "included", "reasonCode": "normal_entry",
+      "reason": "Initially hidden modal is included because the normal visible help control opens it.",
+      "source": [{"path": "ACTUAL_SOURCE", "sha256": "ACTUAL_64_LOWERCASE_SHA256", "startLine": 5, "endLine": 6, "exactText": "ACTUAL_MODAL_OPEN"}],
+      "normalPath": [{"action": "entry", "target": "ACTUAL_NORMAL_DEMO_ENTRY"}, {"action": "click", "target": "C-HELP"}],
+      "bindings": {"surfaceIds": ["help-modal"], "moduleIds": ["M-HELP"]}
+    },
+    {
+      "id": "ST-VALIDATION-DISABLED", "kind": "state", "parentId": "C-HELP",
+      "status": "included", "reasonCode": "normal_entry",
+      "reason": "Example of a visible normal validation/disabled state. This is not a locked feature. Keep only if it actually exists in this Demo.",
+      "source": [{"path": "ACTUAL_SOURCE", "sha256": "ACTUAL_64_LOWERCASE_SHA256", "startLine": 7, "endLine": 8, "exactText": "ACTUAL_DISABLED_CONDITION"}],
+      "normalPath": [{"action": "entry", "target": "ACTUAL_NORMAL_DEMO_ENTRY"}],
+      "bindings": {"stateIds": ["validation-disabled"]}
+    },
+    {
+      "id": "R-DIRECT-ONLY", "kind": "route", "parentId": null,
+      "status": "excluded", "reasonCode": "manual_route_only",
+      "reason": "Registered render branch has no normal visible entry in the current baseline. Shared wording with the visible help modal does not include this independent route.",
+      "source": [{"path": "ACTUAL_SOURCE", "sha256": "ACTUAL_64_LOWERCASE_SHA256", "startLine": 9, "endLine": 10, "exactText": "ACTUAL_ROUTE_REGISTRATION_AND_ENTRY_EVIDENCE"}],
+      "normalPath": [],
+      "bindings": {"routeIds": ["route-direct-only"], "moduleIds": ["M-DIRECT-ONLY"], "ruleIds": ["RULE-DIRECT-ONLY"], "figureIds": ["FIG-DIRECT-ONLY"], "decisionIds": ["Q-DIRECT-ONLY"], "wordAnchors": ["ACTUAL_EXCLUDED_BOOKMARK_IF_PREVIOUSLY_AUTHORED"]}
+    },
+    {
+      "id": "ST-NO-NORMAL-PATH", "kind": "state", "parentId": "R-START",
+      "status": "excluded", "reasonCode": "no_normal_path",
+      "reason": "The renderer contains the state, but all normal triggers exit/reset before rendering it. Record the actual trigger/reset source chain.",
+      "source": [{"path": "ACTUAL_SOURCE", "sha256": "ACTUAL_64_LOWERCASE_SHA256", "startLine": 11, "endLine": 12, "exactText": "ACTUAL_RESET_OR_EXIT_SOURCE"}],
+      "normalPath": [],
+      "bindings": {"stateIds": ["render-only-state"]}
+    }
+  ],
+  "_captureExtensionExample": {
+    "id": "CAP-ACTUAL", "scopeIds": ["R-START"], "stateIds": ["ACTUAL_INCLUDED_STATE"], "figureId": "FIG-START",
+    "raw": {"path": "ACTUAL_RAW.png", "sha256": "ACTUAL_64_LOWERCASE_SHA256"},
+    "crop": {"path": "ACTUAL_CROP.png", "sha256": "ACTUAL_64_LOWERCASE_SHA256"},
+    "scopeReview": {"status": "verified", "reviewer": "ACTUAL_HUMAN_REVIEWER", "rawSha256": "ACTUAL_RAW_SHA256", "cropSha256": "ACTUAL_CROP_SHA256", "region": {"x": 0, "y": 0, "width": 100, "height": 100}, "visibleScopeIds": ["R-START"], "excludedScopeIds": []}
+  }
+}

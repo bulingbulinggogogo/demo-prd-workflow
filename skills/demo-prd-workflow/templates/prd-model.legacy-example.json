@@ -1,0 +1,843 @@
+{
+  "schemaVersion": "0.3.5",
+  "title": "双入口与共用说明的结构合同",
+  "scopeIds": [
+    "UI_TASK",
+    "UI_LIBRARY",
+    "UI_HELP"
+  ],
+  "sourceIds": [
+    "SRC_TASK",
+    "SRC_LIBRARY",
+    "SRC_HELP"
+  ],
+  "productOverview": {
+    "id": "PRODUCT_OV",
+    "title": "产品总览",
+    "summary": "从任务与资料两个入口查看内容，各入口可打开同一说明页。",
+    "sourceIds": [
+      "SRC_TASK",
+      "SRC_LIBRARY"
+    ],
+    "scopeIds": [
+      "UI_TASK",
+      "UI_LIBRARY"
+    ],
+    "figures": [
+      "F_TASK",
+      "F_LIBRARY"
+    ],
+    "compositionMode": "names_only",
+    "overviewCoverage": [
+      {
+        "figureId": "F_TASK",
+        "childIds": [
+          "C_TASK"
+        ],
+        "locatorText": "任务入口。"
+      },
+      {
+        "figureId": "F_LIBRARY",
+        "childIds": [
+          "C_LIBRARY"
+        ],
+        "locatorText": "资料入口。"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "C_TASK",
+      "title": "任务",
+      "summary": "页面由任务卡片区域与说明入口组成。",
+      "sourceIds": [
+        "SRC_TASK",
+        "SRC_HELP"
+      ],
+      "scopeIds": [
+        "UI_TASK",
+        "UI_HELP"
+      ],
+      "figures": [
+        "F_TASK",
+        "F_HELP"
+      ],
+      "compositionMode": "names_only",
+      "chapterType": "product",
+      "pages": [
+        {
+          "id": "P_TASK",
+          "title": "任务入口页",
+          "summary": "页面由任务卡片区域与说明入口组成。",
+          "sourceIds": [
+            "SRC_TASK",
+            "SRC_HELP"
+          ],
+          "scopeIds": [
+            "UI_TASK",
+            "UI_HELP"
+          ],
+          "figures": [
+            "F_TASK",
+            "F_HELP"
+          ],
+          "compositionMode": "names_only",
+          "modules": [
+            {
+              "id": "M01",
+              "title": "任务页面",
+              "summary": "查看任务卡片，并从说明入口了解操作要求。",
+              "sourceIds": [
+                "SRC_TASK",
+                "SRC_HELP"
+              ],
+              "scopeIds": [
+                "UI_TASK",
+                "UI_HELP"
+              ],
+              "figures": [
+                "F_TASK",
+                "F_HELP"
+              ],
+              "compositionMode": "names_only",
+              "modules": [],
+              "overviewCoverage": [
+                {
+                  "figureId": "F_TASK",
+                  "childIds": [
+                    "G_TASK"
+                  ],
+                  "locatorText": "任务卡片及说明入口。"
+                },
+                {
+                  "figureId": "F_HELP",
+                  "childIds": [
+                    "REF_TASK"
+                  ],
+                  "locatorText": "进入后的共用说明页。"
+                }
+              ],
+              "groups": [
+                {
+                  "id": "G_TASK",
+                  "title": "内部组成（2项）：任务卡片、说明入口",
+                  "summary": "查看任务信息并打开操作说明。",
+                  "sourceIds": [
+                    "SRC_TASK"
+                  ],
+                  "scopeIds": [
+                    "UI_TASK"
+                  ],
+                  "items": [
+                    {
+                      "itemId": "R_TASK_CARD",
+                      "parentId": "G_TASK",
+                      "level": 1,
+                      "label": "任务卡片：",
+                      "text": "任务卡片：展示名称与处理状态。",
+                      "sourceIds": [
+                        "SRC_TASK"
+                      ],
+                      "scopeIds": [
+                        "UI_TASK"
+                      ]
+                    },
+                    {
+                      "itemId": "R_TASK_NAME",
+                      "parentId": "R_TASK_CARD",
+                      "level": 2,
+                      "label": "任务名称：",
+                      "text": "任务名称：展示对应任务的名称。",
+                      "sourceIds": [
+                        "SRC_TASK"
+                      ],
+                      "scopeIds": [
+                        "UI_TASK"
+                      ]
+                    },
+                    {
+                      "itemId": "R_TASK_STATE",
+                      "parentId": "R_TASK_CARD",
+                      "level": 2,
+                      "label": "处理状态：",
+                      "text": "处理状态：展示「待处理」「处理中」或「完成」状态。",
+                      "sourceIds": [
+                        "SRC_TASK"
+                      ],
+                      "scopeIds": [
+                        "UI_TASK"
+                      ]
+                    },
+                    {
+                      "itemId": "R_TASK_HELP",
+                      "parentId": "G_TASK",
+                      "level": 1,
+                      "label": "说明入口：",
+                      "text": "说明入口：点击「说明」打开共用说明页。",
+                      "sourceIds": [
+                        "SRC_TASK"
+                      ],
+                      "scopeIds": [
+                        "UI_TASK"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "sharedRefs": [
+                {
+                  "id": "REF_TASK",
+                  "targetId": "M03",
+                  "applicability": "适用于任务入口；关闭后返回进入时的任务页。",
+                  "sourceIds": [
+                    "SRC_TASK",
+                    "SRC_HELP"
+                  ],
+                  "scopeIds": [
+                    "UI_TASK",
+                    "UI_HELP"
+                  ]
+                }
+              ]
+            }
+          ],
+          "overviewCoverage": [
+            {
+              "figureId": "F_TASK",
+              "childIds": [
+                "M01"
+              ],
+              "locatorText": "任务页面。"
+            }
+          ]
+        }
+      ],
+      "overviewCoverage": [
+        {
+          "figureId": "F_TASK",
+          "childIds": [
+            "P_TASK"
+          ],
+          "locatorText": "任务入口页相关界面。"
+        },
+        {
+          "figureId": "F_HELP",
+          "childIds": [
+            "P_TASK"
+          ],
+          "locatorText": "任务入口页相关界面。"
+        }
+      ],
+      "navigationRootId": "NAV_TASK"
+    },
+    {
+      "id": "C_LIBRARY",
+      "title": "资料",
+      "summary": "页面由资料列表和说明入口组成。",
+      "sourceIds": [
+        "SRC_LIBRARY",
+        "SRC_HELP"
+      ],
+      "scopeIds": [
+        "UI_LIBRARY",
+        "UI_HELP"
+      ],
+      "figures": [
+        "F_LIBRARY",
+        "F_HELP"
+      ],
+      "compositionMode": "names_only",
+      "chapterType": "product",
+      "pages": [
+        {
+          "id": "P_LIBRARY",
+          "title": "资料入口页",
+          "summary": "页面由资料列表和说明入口组成。",
+          "sourceIds": [
+            "SRC_LIBRARY",
+            "SRC_HELP"
+          ],
+          "scopeIds": [
+            "UI_LIBRARY",
+            "UI_HELP"
+          ],
+          "figures": [
+            "F_LIBRARY",
+            "F_HELP"
+          ],
+          "compositionMode": "names_only",
+          "modules": [
+            {
+              "id": "M02",
+              "title": "资料页面",
+              "summary": "查看资料列表并打开共用说明。",
+              "sourceIds": [
+                "SRC_LIBRARY",
+                "SRC_HELP"
+              ],
+              "scopeIds": [
+                "UI_LIBRARY",
+                "UI_HELP"
+              ],
+              "figures": [
+                "F_LIBRARY",
+                "F_HELP"
+              ],
+              "compositionMode": "names_only",
+              "groups": [
+                {
+                  "id": "G_LIBRARY",
+                  "title": "内部组成（2项）：资料列表、说明入口",
+                  "summary": "列表内容与进入说明的操作。",
+                  "sourceIds": [
+                    "SRC_LIBRARY"
+                  ],
+                  "scopeIds": [
+                    "UI_LIBRARY"
+                  ],
+                  "items": [
+                    {
+                      "itemId": "R_LIBRARY_LIST",
+                      "parentId": "G_LIBRARY",
+                      "level": 1,
+                      "label": "资料列表：",
+                      "text": "资料列表：按列表展示资料名称。",
+                      "sourceIds": [
+                        "SRC_LIBRARY"
+                      ],
+                      "scopeIds": [
+                        "UI_LIBRARY"
+                      ]
+                    },
+                    {
+                      "itemId": "R_LIBRARY_HELP",
+                      "parentId": "G_LIBRARY",
+                      "level": 1,
+                      "label": "说明入口：",
+                      "text": "说明入口：点击「说明」打开共用说明页。",
+                      "sourceIds": [
+                        "SRC_LIBRARY"
+                      ],
+                      "scopeIds": [
+                        "UI_LIBRARY"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "sharedRefs": [
+                {
+                  "id": "REF_LIBRARY",
+                  "targetId": "M03",
+                  "applicability": "适用于资料入口；关闭后返回进入时的资料页。",
+                  "sourceIds": [
+                    "SRC_LIBRARY",
+                    "SRC_HELP"
+                  ],
+                  "scopeIds": [
+                    "UI_LIBRARY",
+                    "UI_HELP"
+                  ]
+                }
+              ],
+              "overviewCoverage": [
+                {
+                  "figureId": "F_LIBRARY",
+                  "childIds": [
+                    "G_LIBRARY"
+                  ],
+                  "locatorText": "资料列表和说明入口。"
+                },
+                {
+                  "figureId": "F_HELP",
+                  "childIds": [
+                    "REF_LIBRARY"
+                  ],
+                  "locatorText": "进入后的共用说明页。"
+                }
+              ]
+            }
+          ],
+          "overviewCoverage": [
+            {
+              "figureId": "F_LIBRARY",
+              "childIds": [
+                "M02"
+              ],
+              "locatorText": "资料页面。"
+            }
+          ]
+        }
+      ],
+      "overviewCoverage": [
+        {
+          "figureId": "F_LIBRARY",
+          "childIds": [
+            "P_LIBRARY"
+          ],
+          "locatorText": "资料入口页相关界面。"
+        },
+        {
+          "figureId": "F_HELP",
+          "childIds": [
+            "P_LIBRARY"
+          ],
+          "locatorText": "资料入口页相关界面。"
+        }
+      ],
+      "navigationRootId": "NAV_LIBRARY"
+    },
+    {
+      "id": "C_SHARED",
+      "title": "共用说明",
+      "summary": "集中定义两处使用的说明页面。",
+      "sourceIds": [
+        "SRC_TASK",
+        "SRC_LIBRARY",
+        "SRC_HELP"
+      ],
+      "scopeIds": [
+        "UI_TASK",
+        "UI_LIBRARY",
+        "UI_HELP"
+      ],
+      "figures": [
+        "F_HELP"
+      ],
+      "compositionMode": "names_only",
+      "chapterType": "shared",
+      "pages": [
+        {
+          "id": "P_HELP",
+          "title": "说明页面",
+          "summary": "集中定义两处使用的说明页面。",
+          "sourceIds": [
+            "SRC_TASK",
+            "SRC_LIBRARY",
+            "SRC_HELP"
+          ],
+          "scopeIds": [
+            "UI_TASK",
+            "UI_LIBRARY",
+            "UI_HELP"
+          ],
+          "figures": [
+            "F_HELP"
+          ],
+          "compositionMode": "names_only",
+          "modules": [
+            {
+              "id": "M03",
+              "title": "共用说明页",
+              "summary": "说明页由正文区域和关闭入口组成。",
+              "sourceIds": [
+                "SRC_TASK",
+                "SRC_LIBRARY",
+                "SRC_HELP"
+              ],
+              "scopeIds": [
+                "UI_TASK",
+                "UI_LIBRARY",
+                "UI_HELP"
+              ],
+              "figures": [
+                "F_HELP"
+              ],
+              "compositionMode": "names_only",
+              "modules": [],
+              "sharedDefinition": {
+                "appliesTo": [
+                  "M01",
+                  "M02"
+                ]
+              },
+              "overviewCoverage": [],
+              "groups": [
+                {
+                  "id": "G_HELP",
+                  "title": "内部组成（2项）：说明正文、关闭入口",
+                  "summary": "说明内容及返回操作。",
+                  "sourceIds": [
+                    "SRC_HELP"
+                  ],
+                  "scopeIds": [
+                    "UI_HELP"
+                  ],
+                  "items": [
+                    {
+                      "itemId": "R_HELP_BODY",
+                      "parentId": "G_HELP",
+                      "level": 1,
+                      "label": "说明正文：",
+                      "text": "说明正文：展示当前说明内容。",
+                      "sourceIds": [
+                        "SRC_HELP"
+                      ],
+                      "scopeIds": [
+                        "UI_HELP"
+                      ]
+                    },
+                    {
+                      "itemId": "R_HELP_CLOSE",
+                      "parentId": "G_HELP",
+                      "level": 1,
+                      "label": "关闭入口：",
+                      "text": "关闭入口：点击后回到打开说明的入口页。",
+                      "sourceIds": [
+                        "SRC_HELP"
+                      ],
+                      "scopeIds": [
+                        "UI_HELP"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "overviewCoverage": [
+            {
+              "figureId": "F_HELP",
+              "childIds": [
+                "M03"
+              ],
+              "locatorText": "完整说明页面。"
+            }
+          ]
+        }
+      ],
+      "overviewCoverage": [
+        {
+          "figureId": "F_HELP",
+          "childIds": [
+            "P_HELP"
+          ],
+          "locatorText": "说明页面相关界面。"
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "figureId": "F_TASK",
+      "path": "F_TASK.png",
+      "rawPath": "F_TASK.png",
+      "caption": "任务入口页",
+      "scopeIds": [
+        "UI_TASK"
+      ],
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "evidenceReview": {
+        "status": "pending",
+        "reviewer": "实际独立复核者",
+        "method": "仅虚构结构测试夹具，非实际产品取证；截图、图内状态及裁图待替换本轮真实资料并独立复核。",
+        "imageSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "rawSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verifiedStateIds": [],
+        "fullFrameStateIds": []
+      }
+    },
+    {
+      "figureId": "F_LIBRARY",
+      "path": "F_LIBRARY.png",
+      "rawPath": "F_LIBRARY.png",
+      "caption": "资料入口页",
+      "scopeIds": [
+        "UI_LIBRARY"
+      ],
+      "sourceIds": [
+        "SRC_LIBRARY"
+      ],
+      "evidenceReview": {
+        "status": "pending",
+        "reviewer": "实际独立复核者",
+        "method": "仅虚构结构测试夹具，非实际产品取证；截图、图内状态及裁图待替换本轮真实资料并独立复核。",
+        "imageSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "rawSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verifiedStateIds": [],
+        "fullFrameStateIds": []
+      }
+    },
+    {
+      "figureId": "F_HELP",
+      "path": "F_HELP.png",
+      "rawPath": "F_HELP.png",
+      "caption": "共用说明页",
+      "scopeIds": [
+        "UI_HELP"
+      ],
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "evidenceReview": {
+        "status": "pending",
+        "reviewer": "实际独立复核者",
+        "method": "仅虚构结构测试夹具，非实际产品取证；截图、图内状态及裁图待替换本轮真实资料并独立复核。",
+        "imageSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "rawSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verifiedStateIds": [],
+        "fullFrameStateIds": []
+      }
+    }
+  ],
+  "pendingQuestions": [],
+  "coverageInventory": "independent-coverage.example.json",
+  "coverageBindings": {
+    "inventorySha256": "c166fa19c8fff4e27a14e97193597cf5d03935e68d3f3690f343155a0b684bbc",
+    "surfaces": [
+      {
+        "surfaceId": "S_TASK",
+        "entityId": "C_TASK"
+      },
+      {
+        "surfaceId": "S_LIBRARY",
+        "entityId": "C_LIBRARY"
+      },
+      {
+        "surfaceId": "S_HELP",
+        "entityId": "M03"
+      }
+    ],
+    "states": [
+      {
+        "stateId": "ST_TASK",
+        "itemIds": [
+          "R_TASK_NAME",
+          "R_TASK_STATE",
+          "R_TASK_HELP"
+        ],
+        "figureIds": [
+          "F_TASK"
+        ],
+        "overviewFigureIds": [
+          "F_TASK"
+        ],
+        "summaryOwnerIds": [
+          "M01"
+        ]
+      },
+      {
+        "stateId": "ST_LIBRARY",
+        "itemIds": [
+          "R_LIBRARY_LIST",
+          "R_LIBRARY_HELP"
+        ],
+        "figureIds": [
+          "F_LIBRARY"
+        ],
+        "overviewFigureIds": [
+          "F_LIBRARY"
+        ]
+      },
+      {
+        "stateId": "ST_HELP",
+        "itemIds": [
+          "R_HELP_BODY",
+          "R_HELP_CLOSE"
+        ],
+        "figureIds": [
+          "F_HELP"
+        ],
+        "overviewFigureIds": [
+          "F_HELP"
+        ]
+      }
+    ],
+    "consequences": [
+      {
+        "consequenceId": "D_TASK_CLOSE",
+        "ownerId": "M01",
+        "itemIds": [],
+        "sharedRefIds": [
+          "REF_TASK"
+        ],
+        "context": "从任务入口打开，关闭后回到该入口。"
+      },
+      {
+        "consequenceId": "D_LIBRARY_CLOSE",
+        "ownerId": "M02",
+        "itemIds": [],
+        "sharedRefIds": [
+          "REF_LIBRARY"
+        ],
+        "context": "从资料入口打开，关闭后回到该入口。"
+      },
+      {
+        "consequenceId": "D_TASK_SAMPLE_COUNT",
+        "status": "evidence_only",
+        "editorialFactId": "EF_TASK_SAMPLE_COUNT",
+        "reason": "数量只属于虚构夹具的原始观察，保留证据而不写成规则。"
+      }
+    ],
+    "oldFigureDispositions": []
+  },
+  "presentationBindings": [
+    {
+      "unitId": "U_TASK",
+      "entityId": "M01"
+    },
+    {
+      "unitId": "U_TASK_CARD",
+      "entityId": "R_TASK_CARD"
+    },
+    {
+      "unitId": "U_TASK_NAME",
+      "entityId": "R_TASK_NAME"
+    },
+    {
+      "unitId": "U_TASK_STATE",
+      "entityId": "R_TASK_STATE"
+    },
+    {
+      "unitId": "U_TASK_HELP",
+      "entityId": "R_TASK_HELP"
+    },
+    {
+      "unitId": "U_LIBRARY",
+      "entityId": "M02"
+    },
+    {
+      "unitId": "U_LIBRARY_LIST",
+      "entityId": "R_LIBRARY_LIST"
+    },
+    {
+      "unitId": "U_LIBRARY_HELP",
+      "entityId": "R_LIBRARY_HELP"
+    },
+    {
+      "unitId": "U_HELP",
+      "entityId": "M03"
+    },
+    {
+      "unitId": "U_HELP_BODY",
+      "entityId": "R_HELP_BODY"
+    },
+    {
+      "unitId": "U_HELP_CLOSE",
+      "entityId": "R_HELP_CLOSE"
+    }
+  ],
+  "editorialDispositions": [
+    {
+      "factId": "EF_TASK_NAME",
+      "treatment": "field",
+      "itemIds": [
+        "R_TASK_NAME"
+      ],
+      "reason": "仅演示虚构夹具的角色处置；实际产品需核真实来源。"
+    },
+    {
+      "factId": "EF_TASK_STATE",
+      "treatment": "rule",
+      "itemIds": [
+        "R_TASK_STATE"
+      ],
+      "reason": "仅演示虚构夹具的角色处置；实际产品需核真实来源。"
+    },
+    {
+      "factId": "EF_TASK_HELP",
+      "treatment": "rule",
+      "itemIds": [
+        "R_TASK_HELP"
+      ],
+      "reason": "仅演示虚构夹具的角色处置；实际产品需核真实来源。"
+    },
+    {
+      "factId": "EF_LIBRARY_LIST",
+      "treatment": "field",
+      "itemIds": [
+        "R_LIBRARY_LIST"
+      ],
+      "reason": "仅演示虚构夹具的角色处置；实际产品需核真实来源。"
+    },
+    {
+      "factId": "EF_LIBRARY_HELP",
+      "treatment": "rule",
+      "itemIds": [
+        "R_LIBRARY_HELP"
+      ],
+      "reason": "仅演示虚构夹具的角色处置；实际产品需核真实来源。"
+    },
+    {
+      "factId": "EF_HELP_BODY",
+      "treatment": "field",
+      "itemIds": [
+        "R_HELP_BODY"
+      ],
+      "reason": "仅演示虚构夹具的角色处置；实际产品需核真实来源。"
+    },
+    {
+      "factId": "EF_HELP_CLOSE",
+      "treatment": "rule",
+      "itemIds": [
+        "R_HELP_CLOSE"
+      ],
+      "reason": "仅演示虚构夹具的角色处置；实际产品需核真实来源。"
+    },
+    {
+      "factId": "EF_HELP_LABEL",
+      "treatment": "ui_copy",
+      "itemIds": [
+        "R_TASK_HELP"
+      ],
+      "reason": "仅演示虚构夹具的角色处置；实际产品需核真实来源。"
+    },
+    {
+      "factId": "EF_TASK_SAMPLE_COUNT",
+      "treatment": "evidence_only",
+      "itemIds": [],
+      "reason": "样本数量仅留证据，不写成固定容量或产品规则。"
+    },
+    {
+      "factId": "EF_TASK_CARD",
+      "treatment": "rule",
+      "itemIds": [
+        "R_TASK_CARD"
+      ],
+      "reason": "父项说明卡片职责，字段在同格下级文字中展开。"
+    }
+  ],
+  "editorialReview": {
+    "status": "pending",
+    "reviewer": "实际独立复核者",
+    "method": "仅虚构结构测试夹具，非实际产品取证；全部公开文字的角色、来源及样本处置待替换本轮真实资料并独立复核。"
+  },
+  "_usage": "虚构完整稿合同模板，不是产品取证。保留产品总览及全部产品根；页面内区域/字段使用同格原生多级文字。若仅验证片段，必须另按片段契约标明范围，不能替代完整稿交付。图文件未提供、人工review为pending。",
+  "interactionFamilyBindings": [
+    {
+      "familyId": "FAM_HELP",
+      "canonicalOwnerId": "M03",
+      "members": [
+        {
+          "memberId": "HELP_RECORD_A",
+          "ownerId": "M03"
+        },
+        {
+          "memberId": "HELP_RECORD_B",
+          "ownerId": "M03"
+        }
+      ]
+    }
+  ],
+  "flowBindings": [
+    {
+      "flowId": "FLOW_HELP",
+      "ownerId": "M03",
+      "cases": [
+        {
+          "caseId": "CASE_HELP_OPEN",
+          "itemIds": [
+            "R_HELP_BODY",
+            "R_HELP_CLOSE"
+          ]
+        }
+      ]
+    }
+  ],
+  "deliveryScope": {
+    "artifactType": "full_prd"
+  },
+  "behaviorBindings": []
+}

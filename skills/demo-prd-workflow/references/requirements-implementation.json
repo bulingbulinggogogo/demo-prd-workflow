@@ -1,0 +1,786 @@
+{
+  "skillVersion": "0.3.33",
+  "baseVersion": "0.3.32",
+  "requirementsVersion": "1",
+  "requirementsSha256": "e18a7107c5127d3d2cc42b24c058b7e974cd4e2faafae44d523f6f14086ec3dd",
+  "requirements": [
+    {
+      "id": "R01",
+      "title": "当前任务阶段",
+      "oldRuleFiles": [
+        "references/intake-and-targets.md"
+      ],
+      "newRuleFiles": [
+        "references/intake-and-targets.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/invocation_release_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "当前阶段、授权动作与停止点；不能由历史授权推断当前任务。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R02",
+      "title": "唯一基线与范围",
+      "oldRuleFiles": [
+        "references/source-fidelity.md"
+      ],
+      "newRuleFiles": [
+        "references/source-fidelity.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/fresh_authoring_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "当前包/入口/指纹与授权包含范围需实际冻结。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R03",
+      "title": "从头撰写",
+      "oldRuleFiles": [
+        "references/fresh-authoring.md"
+      ],
+      "newRuleFiles": [
+        "references/fresh-authoring.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/fresh_run_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "作者输入来源与独立冻结需按本次真实文件核验。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R04",
+      "title": "全局结构先行",
+      "oldRuleFiles": [
+        "references/interface-structure.md"
+      ],
+      "newRuleFiles": [
+        "references/interface-structure.md",
+        "references/entity-classification.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/interface_structure_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "真实全局区域和导航须人工对照Demo。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R05",
+      "title": "逐层总分",
+      "oldRuleFiles": [
+        "references/writing-and-docx-contract.md"
+      ],
+      "newRuleFiles": [
+        "references/writing-and-docx-contract.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/presentation_editorial_regression.py",
+        "scripts/page_groups_regression.py"
+      ],
+      "change": "保留原条款；补齐page.groups与module.groups同等合同和全owner原生层级计算，允许合法页面同格分级，不强制伪造模块行。",
+      "manualAcceptance": "总述是否清楚且解释组成仍需语义核验。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R06",
+      "title": "页面与模块身份",
+      "oldRuleFiles": [
+        "references/entry-hierarchy.md"
+      ],
+      "newRuleFiles": [
+        "references/entry-hierarchy.md",
+        "references/entity-classification.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/full_writing_outline_regression.py",
+        "scripts/page_groups_regression.py"
+      ],
+      "change": "保留原条款；补齐page.groups与module.groups同等合同和全owner原生层级计算，允许合法页面同格分级，不强制伪造模块行。",
+      "manualAcceptance": "页面/模块类别及大纲绑定对照实际成品。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R07",
+      "title": "任意深度父子关系",
+      "oldRuleFiles": [
+        "references/semantic-hierarchy-and-overviews.md"
+      ],
+      "newRuleFiles": [
+        "references/semantic-hierarchy-and-overviews.md",
+        "references/entity-classification.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/entry_hierarchy_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "直接父容器不是触发跳转边；真实归属逐节点审查。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R08",
+      "title": "主页签与局部页签",
+      "oldRuleFiles": [
+        "references/interface-structure.md"
+      ],
+      "newRuleFiles": [
+        "references/interface-structure.md",
+        "references/entity-classification.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/invocation_release_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "同外观tab按独立工作区或局部职责判定。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R09",
+      "title": "详情与子页",
+      "oldRuleFiles": [
+        "references/entry-hierarchy.md"
+      ],
+      "newRuleFiles": [
+        "references/entry-hierarchy.md",
+        "references/entity-classification.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py",
+        "scripts/heading_break_regression.py",
+        "scripts/docx_structure_contract_audit.py",
+        "scripts/build_prd_docx.py"
+      ],
+      "regressions": [
+        "scripts/full_writing_outline_regression.py",
+        "scripts/heading_break_regression.py",
+        "scripts/page_groups_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "查看/编辑是独立页面还是模式需实际边界证据。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R10",
+      "title": "弹窗抽屉与嵌套内容",
+      "oldRuleFiles": [
+        "references/interface-details.md"
+      ],
+      "newRuleFiles": [
+        "references/interface-details.md",
+        "references/entity-classification.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/invocation_release_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "所有弹层及内部分类须独立盘点并归触发容器。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R11",
+      "title": "公共定义与交叉引用",
+      "oldRuleFiles": [
+        "references/writing-and-docx-contract.md"
+      ],
+      "newRuleFiles": [
+        "references/writing-and-docx-contract.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/template_contract_regression.py",
+        "scripts/page_groups_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "引用语义、入口差异和返回位置需逐处人工复核。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R12",
+      "title": "逐字段分点",
+      "oldRuleFiles": [
+        "references/written-structure.md"
+      ],
+      "newRuleFiles": [
+        "references/written-structure.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/written_structure_regression.py",
+        "scripts/page_groups_regression.py",
+        "scripts/field_binding_regression.py"
+      ],
+      "change": "保留原条款；补齐page.groups与module.groups同等合同和全owner原生层级计算，允许合法页面同格分级，不强制伪造模块行。",
+      "manualAcceptance": "独立字段是否被串段及语义层级需全量人工检查。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R13",
+      "title": "原生列表与加粗",
+      "oldRuleFiles": [
+        "references/native-lists-and-closeups.md"
+      ],
+      "newRuleFiles": [
+        "references/native-lists-and-closeups.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/inline_presentation_regression.py",
+        "scripts/page_groups_regression.py",
+        "scripts/pending_owner_paragraph_regression.py",
+        "scripts/field_binding_regression.py"
+      ],
+      "change": "保留原条款；补齐page.groups与module.groups同等合同和全owner原生层级计算，允许合法页面同格分级，不强制伪造模块行。",
+      "manualAcceptance": "原生列表、加粗范围与阅读效果同时检查。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R14",
+      "title": "原名与原文",
+      "oldRuleFiles": [
+        "references/developer-prd-and-ui-copy.md"
+      ],
+      "newRuleFiles": [
+        "references/developer-prd-and-ui-copy.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/invocation_release_regression.py",
+        "scripts/page_groups_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "每个UI名称需可见原文证据；描述性名称需区分。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R15",
+      "title": "字段完整定义",
+      "oldRuleFiles": [
+        "references/interface-details.md"
+      ],
+      "newRuleFiles": [
+        "references/interface-details.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/full_field_receipt_regression.py",
+        "scripts/page_groups_regression.py",
+        "scripts/field_binding_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "字段的实际选项、默认、校验和变化条件逐项取证。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R16",
+      "title": "表格完整拆解",
+      "oldRuleFiles": [
+        "references/interface-details.md"
+      ],
+      "newRuleFiles": [
+        "references/interface-details.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/interface_detail_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "真实列顺序、查询、筛选、行操作、分页全量盘点。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R17",
+      "title": "悬浮与聚焦",
+      "oldRuleFiles": [
+        "references/evidence-and-capture.md"
+      ],
+      "newRuleFiles": [
+        "references/evidence-and-capture.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/interface_detail_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "悬浮/聚焦实操和可读特写不可由回执替代。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R18",
+      "title": "递归入口全覆盖",
+      "oldRuleFiles": [
+        "references/interaction-completion.md"
+      ],
+      "newRuleFiles": [
+        "references/interaction-completion.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/interaction_completion_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "从每个正常入口跟到后续页面和后续动作。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R19",
+      "title": "流程与联动时序",
+      "oldRuleFiles": [
+        "references/behavior-coverage.md"
+      ],
+      "newRuleFiles": [
+        "references/behavior-coverage.md",
+        "references/source-fidelity.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/interaction_coverage_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "生效绑定、操作先后、联动对象与边界需源码/运行双查。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R20",
+      "title": "权限与条件",
+      "oldRuleFiles": [
+        "references/visible-demo-scope.md"
+      ],
+      "newRuleFiles": [
+        "references/visible-demo-scope.md",
+        "references/source-fidelity.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/delivery_scope_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "角色和状态显隐需有无对照与当前授权。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R21",
+      "title": "反馈完整与原文",
+      "oldRuleFiles": [
+        "references/feedback-coverage.md"
+      ],
+      "newRuleFiles": [
+        "references/feedback-coverage.md",
+        "references/source-fidelity.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/feedback_source_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "扫描器是线索，不证明穷尽；有效包装器、前置回滚需人工追链。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R22",
+      "title": "成功取消失败闭环",
+      "oldRuleFiles": [
+        "references/interaction-completion.md"
+      ],
+      "newRuleFiles": [
+        "references/interaction-completion.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/fresh_run_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "成功、取消、失败及异步后落点实际运行；不止弹窗关闭。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R23",
+      "title": "缺样本主动构造",
+      "oldRuleFiles": [
+        "references/screenshot-state-coverage.md"
+      ],
+      "newRuleFiles": [
+        "references/screenshot-state-coverage.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/release_readiness_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "缺样本优先正常操作建最小案例并记录恢复边界。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R24",
+      "title": "源码呈现边界",
+      "oldRuleFiles": [
+        "references/screenshot-state-coverage.md"
+      ],
+      "newRuleFiles": [
+        "references/screenshot-state-coverage.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/release_readiness_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "源码呈现须隔离原逻辑、标明依据限制；不绕过拒绝。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R25",
+      "title": "状态图完整",
+      "oldRuleFiles": [
+        "references/variant-placement.md"
+      ],
+      "newRuleFiles": [
+        "references/variant-placement.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/interface_variant_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "独立状态分母与真实每态截图逐项比对。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R26",
+      "title": "总览与特写",
+      "oldRuleFiles": [
+        "references/native-lists-and-closeups.md"
+      ],
+      "newRuleFiles": [
+        "references/native-lists-and-closeups.md",
+        "references/evidence-and-capture.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/interface_variant_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "实际Word内可读性、全景与特写是否足够需人工看图。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R27",
+      "title": "真实像素与比例",
+      "oldRuleFiles": [
+        "references/evidence-and-capture.md"
+      ],
+      "newRuleFiles": [
+        "references/evidence-and-capture.md",
+        "references/evidence-and-capture.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/image_ratio_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "几何检查不证明原始视口；图注承诺须在实际嵌图可见。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R28",
+      "title": "图文同属与模块同格",
+      "oldRuleFiles": [
+        "references/writing-and-docx-contract.md"
+      ],
+      "newRuleFiles": [
+        "references/writing-and-docx-contract.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py",
+        "scripts/rendered_caption_audit.py",
+        "scripts/caption_identity_regression.py",
+        "scripts/heading_break_regression.py",
+        "scripts/docx_structure_contract_audit.py",
+        "scripts/build_prd_docx.py"
+      ],
+      "regressions": [
+        "scripts/table_layout_regression.py",
+        "scripts/page_groups_regression.py",
+        "scripts/caption_identity_regression.py",
+        "scripts/heading_break_regression.py",
+        "scripts/pending_owner_paragraph_regression.py"
+      ],
+      "change": "保留原条款；补齐page.groups与module.groups同等合同和全owner原生层级计算，允许合法页面同格分级，不强制伪造模块行。",
+      "manualAcceptance": "一个模块一外行、图片同格保留；最终分页仍需目视。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R29",
+      "title": "产品正文与依据分开",
+      "oldRuleFiles": [
+        "references/developer-prd-and-ui-copy.md"
+      ],
+      "newRuleFiles": [
+        "references/developer-prd-and-ui-copy.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/invocation_release_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "正文应为产品规则；来源定位与测试过程独立。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R30",
+      "title": "未知与建议",
+      "oldRuleFiles": [
+        "references/rule-resolution.md"
+      ],
+      "newRuleFiles": [
+        "references/rule-resolution.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/literal_options_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "未定义问题/建议分开且不自动应用；问题是否已能查明需人工复核。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R31",
+      "title": "来源独立核验",
+      "oldRuleFiles": [
+        "references/independent-coverage.md"
+      ],
+      "newRuleFiles": [
+        "references/independent-coverage.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/independent_coverage_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "双向语义检查不可由同一个模型或字符串统计自证。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R32",
+      "title": "实际成品全量验收",
+      "oldRuleFiles": [
+        "references/docx-and-review.md"
+      ],
+      "newRuleFiles": [
+        "references/docx-and-review.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py",
+        "scripts/rendered_caption_audit.py",
+        "scripts/caption_identity_regression.py",
+        "scripts/heading_break_regression.py",
+        "scripts/docx_structure_contract_audit.py",
+        "scripts/build_prd_docx.py"
+      ],
+      "regressions": [
+        "scripts/final_dispatch_regression.py",
+        "scripts/caption_identity_regression.py",
+        "scripts/heading_break_regression.py",
+        "scripts/page_groups_regression.py",
+        "scripts/pending_owner_paragraph_regression.py",
+        "scripts/field_binding_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "全量真实Word及逐页图证回执；原生应用实测边界单列。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R33",
+      "title": "先修通用 Skill 再生成",
+      "oldRuleFiles": [
+        "references/feedback-and-complete-rules.md"
+      ],
+      "newRuleFiles": [
+        "references/feedback-and-complete-rules.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/invocation_release_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "通用修复在先；异业务合成回归不等于真实产物效果已验。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R34",
+      "title": "升级不丢规则",
+      "oldRuleFiles": [
+        "references/feedback-and-complete-rules.md"
+      ],
+      "newRuleFiles": [
+        "references/feedback-and-complete-rules.md",
+        "references/prd-requirements-v1.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/requirements_retention_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "37条原文/索引一一对照，全部旧文件保留；语义等价仍需审查。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R35",
+      "title": "进度与会话结束",
+      "oldRuleFiles": [
+        "references/feedback-and-complete-rules.md"
+      ],
+      "newRuleFiles": [
+        "references/feedback-and-complete-rules.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/fresh_run_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "进度按真实完成项；工具中断无法保证不发生，需真实续接回执。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R36",
+      "title": "交付与历史",
+      "oldRuleFiles": [
+        "references/entry-hierarchy.md"
+      ],
+      "newRuleFiles": [
+        "references/entry-hierarchy.md",
+        "references/invocation-and-release.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/invocation_release_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "正式交付路径、版本时间及历史保留；链接实际存在。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    },
+    {
+      "id": "R37",
+      "title": "辅助资料与独立确认页",
+      "oldRuleFiles": [
+        "references/staged-confirmation.md"
+      ],
+      "newRuleFiles": [
+        "references/staged-confirmation.md",
+        "references/prd-requirements-v1.md",
+        "references/invocation-and-release.md",
+        "scripts/requirements_contract.py",
+        "scripts/final_acceptance.py"
+      ],
+      "regressions": [
+        "scripts/literal_options_regression.py",
+        "scripts/pending_owner_paragraph_regression.py",
+        "scripts/confirmation_answer_regression.py"
+      ],
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "manualAcceptance": "辅助资料用途与HTML保存/导入导出必须在适用任务实际操作，代码测试不代表浏览器已通过。",
+      "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
+    }
+  ],
+  "limits": "测试仅覆盖各脚本列明条件；不得把37条映射齐全等同真实产品37条已验收。"
+}

@@ -1,0 +1,528 @@
+{
+  "schemaVersion": "independent-coverage-v1",
+  "scope": "仅虚构双入口结构测试夹具，不是实际产品取证。",
+  "sourceFiles": [
+    {
+      "path": "example-source.md",
+      "sha256": "d073e5b64ff01b8c8a059dfe4c6d045c0764843f084af94543100a09fc148669"
+    }
+  ],
+  "inventoryReview": {
+    "status": "pending",
+    "reviewer": "实际独立复核者",
+    "method": "仅虚构结构测试夹具，非实际产品取证；界面及状态待替换本轮真实资料并独立复核。"
+  },
+  "structureBasis": {
+    "mode": "navigation",
+    "description": "虚构夹具约定任务和资料两个并列入口，只供字段及关联测试。",
+    "sourceIds": [
+      "SRC_TASK",
+      "SRC_LIBRARY"
+    ]
+  },
+  "structureReview": {
+    "status": "pending",
+    "reviewer": "实际独立复核者",
+    "method": "仅虚构结构测试夹具，非实际产品取证；根与真实父容器待替换本轮真实资料并独立复核。"
+  },
+  "navigationRoots": [
+    {
+      "id": "NAV_TASK",
+      "title": "任务",
+      "entrySurfaceId": "S_TASK",
+      "sourceIds": [
+        "SRC_TASK"
+      ]
+    },
+    {
+      "id": "NAV_LIBRARY",
+      "title": "资料",
+      "entrySurfaceId": "S_LIBRARY",
+      "sourceIds": [
+        "SRC_LIBRARY"
+      ]
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "S_TASK",
+      "title": "任务入口页",
+      "kind": "page",
+      "disposition": "included",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "requiresOwnIdentity": true,
+      "overviewParentId": "S_TASK",
+      "navigationOwnerIds": [
+        "NAV_TASK"
+      ],
+      "parentSurfaceIds": []
+    },
+    {
+      "id": "S_LIBRARY",
+      "title": "资料入口页",
+      "kind": "page",
+      "disposition": "included",
+      "sourceIds": [
+        "SRC_LIBRARY"
+      ],
+      "requiresOwnIdentity": true,
+      "overviewParentId": "S_LIBRARY",
+      "navigationOwnerIds": [
+        "NAV_LIBRARY"
+      ],
+      "parentSurfaceIds": []
+    },
+    {
+      "id": "S_HELP",
+      "title": "共用说明页",
+      "kind": "page",
+      "disposition": "included",
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "requiresOwnIdentity": true,
+      "overviewParentId": "S_HELP",
+      "navigationOwnerIds": [
+        "NAV_TASK",
+        "NAV_LIBRARY"
+      ],
+      "parentSurfaceIds": []
+    }
+  ],
+  "states": [
+    {
+      "id": "ST_TASK",
+      "surfaceId": "S_TASK",
+      "disposition": "included",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "trigger": "打开任务页",
+      "expectedVisible": "任务页的完整主要内容",
+      "visibleChange": true,
+      "overviewRequired": true,
+      "distinctFrom": [
+        "ST_LIBRARY",
+        "ST_HELP"
+      ]
+    },
+    {
+      "id": "ST_LIBRARY",
+      "surfaceId": "S_LIBRARY",
+      "disposition": "included",
+      "sourceIds": [
+        "SRC_LIBRARY"
+      ],
+      "trigger": "打开资料页",
+      "expectedVisible": "资料页的完整主要内容",
+      "visibleChange": true,
+      "overviewRequired": true,
+      "distinctFrom": [
+        "ST_TASK",
+        "ST_HELP"
+      ]
+    },
+    {
+      "id": "ST_HELP",
+      "surfaceId": "S_HELP",
+      "disposition": "included",
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "trigger": "打开共用说明页",
+      "expectedVisible": "共用说明页的完整主要内容",
+      "visibleChange": true,
+      "overviewRequired": true,
+      "distinctFrom": [
+        "ST_TASK",
+        "ST_LIBRARY"
+      ]
+    }
+  ],
+  "consequences": [
+    {
+      "id": "D_TASK_CLOSE",
+      "surfaceId": "S_HELP",
+      "disposition": "included",
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "trigger": "从任务页进入后关闭说明",
+      "description": "回到进入时的任务页。"
+    },
+    {
+      "id": "D_LIBRARY_CLOSE",
+      "surfaceId": "S_HELP",
+      "disposition": "included",
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "trigger": "从资料页进入后关闭说明",
+      "description": "回到进入时的资料页。"
+    },
+    {
+      "id": "D_TASK_SAMPLE_COUNT",
+      "surfaceId": "S_TASK",
+      "disposition": "included",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "trigger": "打开任务入口",
+      "description": "一次结构测试的任务列表显示3张卡片。",
+      "factRole": "sample_observation",
+      "editorialFactId": "EF_TASK_SAMPLE_COUNT"
+    }
+  ],
+  "referenceFigureIds": [],
+  "presentationUnits": [
+    {
+      "id": "U_TASK",
+      "title": "任务页面",
+      "surfaceId": "S_TASK",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "kind": "page",
+      "presentation": "row",
+      "rowBoundary": {
+        "kind": "independent_page",
+        "reason": "该对象是夹具定义的独立页面承载单元，其内部区域和字段以文字层级展开。",
+        "sourceIds": [
+          "SRC_TASK"
+        ]
+      }
+    },
+    {
+      "id": "U_TASK_CARD",
+      "title": "任务卡片",
+      "surfaceId": "S_TASK",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "kind": "component",
+      "presentation": "inline",
+      "parentUnitId": "U_TASK"
+    },
+    {
+      "id": "U_TASK_NAME",
+      "title": "任务名称",
+      "surfaceId": "S_TASK",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "kind": "field",
+      "presentation": "inline",
+      "parentUnitId": "U_TASK_CARD"
+    },
+    {
+      "id": "U_TASK_STATE",
+      "title": "处理状态",
+      "surfaceId": "S_TASK",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "kind": "field",
+      "presentation": "inline",
+      "parentUnitId": "U_TASK_CARD"
+    },
+    {
+      "id": "U_TASK_HELP",
+      "title": "说明入口",
+      "surfaceId": "S_TASK",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "kind": "action",
+      "presentation": "inline",
+      "parentUnitId": "U_TASK"
+    },
+    {
+      "id": "U_LIBRARY",
+      "title": "资料页面",
+      "surfaceId": "S_LIBRARY",
+      "sourceIds": [
+        "SRC_LIBRARY"
+      ],
+      "kind": "page",
+      "presentation": "row",
+      "rowBoundary": {
+        "kind": "independent_page",
+        "reason": "该对象是夹具定义的独立页面承载单元，其内部区域和字段以文字层级展开。",
+        "sourceIds": [
+          "SRC_LIBRARY"
+        ]
+      }
+    },
+    {
+      "id": "U_LIBRARY_LIST",
+      "title": "资料列表",
+      "surfaceId": "S_LIBRARY",
+      "sourceIds": [
+        "SRC_LIBRARY"
+      ],
+      "kind": "region",
+      "presentation": "inline",
+      "parentUnitId": "U_LIBRARY"
+    },
+    {
+      "id": "U_LIBRARY_HELP",
+      "title": "说明入口",
+      "surfaceId": "S_LIBRARY",
+      "sourceIds": [
+        "SRC_LIBRARY"
+      ],
+      "kind": "action",
+      "presentation": "inline",
+      "parentUnitId": "U_LIBRARY"
+    },
+    {
+      "id": "U_HELP",
+      "title": "共用说明页",
+      "surfaceId": "S_HELP",
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "kind": "page",
+      "presentation": "row",
+      "rowBoundary": {
+        "kind": "independent_page",
+        "reason": "该对象是夹具定义的独立页面承载单元，其内部区域和字段以文字层级展开。",
+        "sourceIds": [
+          "SRC_HELP"
+        ]
+      }
+    },
+    {
+      "id": "U_HELP_BODY",
+      "title": "说明正文",
+      "surfaceId": "S_HELP",
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "kind": "region",
+      "presentation": "inline",
+      "parentUnitId": "U_HELP"
+    },
+    {
+      "id": "U_HELP_CLOSE",
+      "title": "关闭入口",
+      "surfaceId": "S_HELP",
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "kind": "action",
+      "presentation": "inline",
+      "parentUnitId": "U_HELP"
+    }
+  ],
+  "presentationReview": {
+    "status": "pending",
+    "reviewer": "实际独立复核者",
+    "method": "虚构夹具：页面按真实承载边界成行，区域/字段/动作以同一右格原生文字层级展开；实际来源及版式仍待核。"
+  },
+  "editorialFacts": [
+    {
+      "id": "EF_TASK_NAME",
+      "factRole": "product_rule",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "evidence": {
+        "path": "example-source.md",
+        "sha256": "d073e5b64ff01b8c8a059dfe4c6d045c0764843f084af94543100a09fc148669"
+      },
+      "originalText": "任务卡片展示任务名称。"
+    },
+    {
+      "id": "EF_TASK_STATE",
+      "factRole": "ui_configuration",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "evidence": {
+        "path": "example-source.md",
+        "sha256": "d073e5b64ff01b8c8a059dfe4c6d045c0764843f084af94543100a09fc148669"
+      },
+      "originalText": "状态配置为“待处理”“处理中”“完成”。"
+    },
+    {
+      "id": "EF_TASK_HELP",
+      "factRole": "product_rule",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "evidence": {
+        "path": "example-source.md",
+        "sha256": "d073e5b64ff01b8c8a059dfe4c6d045c0764843f084af94543100a09fc148669"
+      },
+      "originalText": "点击“说明”进入共用说明页。"
+    },
+    {
+      "id": "EF_LIBRARY_LIST",
+      "factRole": "product_rule",
+      "sourceIds": [
+        "SRC_LIBRARY"
+      ],
+      "evidence": {
+        "path": "example-source.md",
+        "sha256": "d073e5b64ff01b8c8a059dfe4c6d045c0764843f084af94543100a09fc148669"
+      },
+      "originalText": "资料列表显示资料名称。"
+    },
+    {
+      "id": "EF_LIBRARY_HELP",
+      "factRole": "product_rule",
+      "sourceIds": [
+        "SRC_LIBRARY"
+      ],
+      "evidence": {
+        "path": "example-source.md",
+        "sha256": "d073e5b64ff01b8c8a059dfe4c6d045c0764843f084af94543100a09fc148669"
+      },
+      "originalText": "点击“说明”进入同一共用说明页。"
+    },
+    {
+      "id": "EF_HELP_BODY",
+      "factRole": "product_rule",
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "evidence": {
+        "path": "example-source.md",
+        "sha256": "d073e5b64ff01b8c8a059dfe4c6d045c0764843f084af94543100a09fc148669"
+      },
+      "originalText": "正文区域显示说明内容。"
+    },
+    {
+      "id": "EF_HELP_CLOSE",
+      "factRole": "product_rule",
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "evidence": {
+        "path": "example-source.md",
+        "sha256": "d073e5b64ff01b8c8a059dfe4c6d045c0764843f084af94543100a09fc148669"
+      },
+      "originalText": "关闭后回到打开说明的入口页。"
+    },
+    {
+      "id": "EF_HELP_LABEL",
+      "factRole": "ui_copy",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "evidence": {
+        "path": "example-source.md",
+        "sha256": "d073e5b64ff01b8c8a059dfe4c6d045c0764843f084af94543100a09fc148669"
+      },
+      "originalText": "说明"
+    },
+    {
+      "id": "EF_TASK_SAMPLE_COUNT",
+      "factRole": "sample_observation",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "evidence": {
+        "path": "example-source.md",
+        "sha256": "d073e5b64ff01b8c8a059dfe4c6d045c0764843f084af94543100a09fc148669"
+      },
+      "originalText": "一次结构测试的任务列表显示3张卡片。",
+      "sampleLiterals": [
+        "3张卡片"
+      ]
+    },
+    {
+      "id": "EF_TASK_CARD",
+      "factRole": "product_rule",
+      "sourceIds": [
+        "SRC_TASK"
+      ],
+      "evidence": {
+        "path": "example-source.md",
+        "sha256": "d073e5b64ff01b8c8a059dfe4c6d045c0764843f084af94543100a09fc148669"
+      },
+      "originalText": "任务卡片展示名称与处理状态。"
+    }
+  ],
+  "_usage": "虚构夹具仅供合同验证，真实截图及来源需替换。flowExpectations在本夹具只有无设置的说明阶段；有影响流程的设置时必须登记其值及受影响阶段，参考interaction-and-state-coverage.md。",
+  "interactionReview": {
+    "status": "pending",
+    "reviewer": "实际独立复核者",
+    "method": "虚构静态夹具仅演示合同；真实实例归组及状态完整性待独立来源审查。此夹具没有会改变流程阶段的设置，不虚构设置条件。"
+  },
+  "interactionFamilies": [
+    {
+      "id": "FAM_HELP",
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "reason": "不同说明记录仅正文数据不同，页面结构、关闭动作和结果相同。",
+      "members": [
+        {
+          "id": "HELP_RECORD_A",
+          "variation": "data_only",
+          "sourceIds": [
+            "SRC_HELP"
+          ]
+        },
+        {
+          "id": "HELP_RECORD_B",
+          "variation": "data_only",
+          "sourceIds": [
+            "SRC_HELP"
+          ]
+        }
+      ]
+    }
+  ],
+  "flowExpectations": [
+    {
+      "id": "FLOW_HELP",
+      "sourceIds": [
+        "SRC_HELP"
+      ],
+      "drivers": [],
+      "phases": [
+        {
+          "id": "HELP_OPEN",
+          "title": "说明显示",
+          "sourceIds": [
+            "SRC_HELP"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "CASE_HELP_OPEN",
+          "phaseId": "HELP_OPEN",
+          "conditions": [],
+          "disposition": "included",
+          "sourceIds": [
+            "SRC_HELP"
+          ],
+          "stateIds": [
+            "ST_HELP"
+          ],
+          "reason": "静态说明页的可见阶段；返回行为另由入口差异后果定义。"
+        }
+      ]
+    }
+  ],
+  "deliveryScope": {
+    "artifactType": "full_prd",
+    "sourceIds": [
+      "SRC_TASK",
+      "SRC_LIBRARY"
+    ],
+    "reason": "虚构完整稿合同模板：任务和资料为并列产品根。实际项目按本轮已授权范围填写；不是产品取证或真实授权。"
+  },
+  "behaviorReview": {
+    "status": "pending",
+    "reviewer": "模板，待实际填写",
+    "method": "沿正常入口独立核对操作后的各项结果及时间阶段"
+  },
+  "behaviorScenarios": []
+}

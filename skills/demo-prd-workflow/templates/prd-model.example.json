@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "0.3.12",
+  "title": "填写当前产品名称",
+  "scopeIds": [],
+  "sourceIds": [],
+  "coverageInventory": "独立清单的实际路径",
+  "freshRun": "本轮取证清单的实际路径",
+  "deliveryScope": {
+    "artifactType": "full_prd"
+  },
+  "interfaceOverview": {},
+  "productOverview": {},
+  "chapters": [],
+  "figures": [],
+  "freshRuleBindings": [],
+  "coverageBindings": {},
+  "presentationBindings": [],
+  "editorialDispositions": []
+}
