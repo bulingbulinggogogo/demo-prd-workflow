@@ -1,6 +1,6 @@
 {
-  "skillVersion": "0.3.33",
-  "baseVersion": "0.3.32",
+  "skillVersion": "0.3.34",
+  "baseVersion": "0.3.33",
   "requirementsVersion": "1",
   "requirementsSha256": "e18a7107c5127d3d2cc42b24c058b7e974cd4e2faafae44d523f6f14086ec3dd",
   "requirements": [
@@ -15,12 +15,14 @@
         "references/invocation-and-release.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/invocation_release_regression.py"
+        "scripts/invocation_release_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "当前阶段、授权动作与停止点；不能由历史授权推断当前任务。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -35,12 +37,14 @@
         "references/invocation-and-release.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/fresh_authoring_regression.py"
+        "scripts/fresh_authoring_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "当前包/入口/指纹与授权包含范围需实际冻结。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -351,12 +355,14 @@
         "references/invocation-and-release.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/interface_detail_regression.py"
+        "scripts/interface_detail_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "悬浮/聚焦实操和可读特写不可由回执替代。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -371,12 +377,14 @@
         "references/invocation-and-release.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/interaction_completion_regression.py"
+        "scripts/interaction_completion_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "从每个正常入口跟到后续页面和后续动作。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -411,12 +419,14 @@
         "references/source-fidelity.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/delivery_scope_regression.py"
+        "scripts/delivery_scope_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "角色和状态显隐需有无对照与当前授权。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -431,12 +441,14 @@
         "references/source-fidelity.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/feedback_source_regression.py"
+        "scripts/feedback_source_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "扫描器是线索，不证明穷尽；有效包装器、前置回滚需人工追链。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -471,12 +483,14 @@
         "references/invocation-and-release.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/release_readiness_regression.py"
+        "scripts/release_readiness_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "缺样本优先正常操作建最小案例并记录恢复边界。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -491,12 +505,14 @@
         "references/invocation-and-release.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/release_readiness_regression.py"
+        "scripts/release_readiness_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "源码呈现须隔离原逻辑、标明依据限制；不绕过拒绝。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -511,12 +527,14 @@
         "references/invocation-and-release.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/interface_variant_regression.py"
+        "scripts/interface_variant_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "独立状态分母与真实每态截图逐项比对。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -531,12 +549,14 @@
         "references/evidence-and-capture.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/interface_variant_regression.py"
+        "scripts/interface_variant_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "实际Word内可读性、全景与特写是否足够需人工看图。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -551,12 +571,14 @@
         "references/evidence-and-capture.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/image_ratio_regression.py"
+        "scripts/image_ratio_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "几何检查不证明原始视口；图注承诺须在实际嵌图可见。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -640,12 +662,14 @@
         "references/invocation-and-release.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/independent_coverage_regression.py"
+        "scripts/independent_coverage_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "双向语义检查不可由同一个模型或字符串统计自证。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -665,7 +689,8 @@
         "scripts/caption_identity_regression.py",
         "scripts/heading_break_regression.py",
         "scripts/docx_structure_contract_audit.py",
-        "scripts/build_prd_docx.py"
+        "scripts/build_prd_docx.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
         "scripts/final_dispatch_regression.py",
@@ -673,9 +698,10 @@
         "scripts/heading_break_regression.py",
         "scripts/page_groups_regression.py",
         "scripts/pending_owner_paragraph_regression.py",
-        "scripts/field_binding_regression.py"
+        "scripts/field_binding_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "全量真实Word及逐页图证回执；原生应用实测边界单列。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -730,12 +756,14 @@
         "references/invocation-and-release.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/fresh_run_regression.py"
+        "scripts/fresh_run_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "进度按真实完成项；工具中断无法保证不发生，需真实续接回执。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },
@@ -750,12 +778,14 @@
         "references/invocation-and-release.md",
         "references/invocation-and-release.md",
         "scripts/requirements_contract.py",
-        "scripts/final_acceptance.py"
+        "scripts/final_acceptance.py",
+        "references/browser-capture-recovery.md"
       ],
       "regressions": [
-        "scripts/invocation_release_regression.py"
+        "scripts/invocation_release_regression.py",
+        "scripts/browser_capture_regression.py"
       ],
-      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。",
+      "change": "保留原条款并接入双次逐项核对；涉及分类/触发链/图证者补强对应唯一来源。 v0.3.34追加截图环境故障分类及有界恢复，原门槛不变。",
       "manualAcceptance": "正式交付路径、版本时间及历史保留；链接实际存在。",
       "result": "规则及所列通用回归已核；真实业务成品效果待获授权后验证"
     },

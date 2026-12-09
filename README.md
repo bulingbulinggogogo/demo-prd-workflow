@@ -59,7 +59,21 @@ Once the skill is installed, invoke `$demo-prd-workflow`. Provide a runnable dem
 
 > Use `$demo-prd-workflow` to create a complete illustrated Word PRD for engineering. Follow the actual navigation, introduce each module before detailing its fields and actions, and give independent requirements separate entries. Put open product decisions on a standalone review page and inspect every page of the final Word document before delivery.
 
-Version 0.3.33 includes **37 authoring and acceptance requirements**. The workflow determines which apply at the start and checks the finished deliverables against the same requirements before release. Source inspection, live interaction, document rendering, testing in a specified application or on a device, and final user acceptance are recorded separately.
+Version 0.3.34 includes **37 authoring and acceptance requirements**. The workflow determines which apply at the start and checks the finished deliverables against the same requirements before release. Source inspection, live interaction, document rendering, testing in a specified application or on a device, and final user acceptance are recorded separately.
+
+## 6. Recovering screenshot tooling
+
+Version 0.3.34 distinguishes browser-control failures, endpoint reachability, and incorrect frames. After one bounded retry, an unavailable embedded-browser channel can use an already installed, permitted Playwright and local Chrome with an isolated browser context and the same authorized HTTP demo. A public GitHub deployment is not required for local capture.
+
+Explicit access denials, authentication requirements, a user-selected browser, and host restrictions remain binding. The workflow does not install dependencies, disable browser security, copy a personal browser profile, or publish a demo automatically. See [the recovery workflow](skills/demo-prd-workflow/references/browser-capture-recovery.md).
+
+An optional normal-UI helper is included:
+
+```sh
+node skills/demo-prd-workflow/scripts/capture_demo.mjs --config CONFIRMED_CAPTURE_CONFIG.json
+```
+
+Start from the [configuration example](skills/demo-prd-workflow/templates/browser-capture.example.json), discover an existing runtime, confirm the output directory, and supply source-backed state checks. Captures are saved with per-image records and remain pending visual review. Native browser dialogs and source-rendered fixtures require their separate evidence paths. Recovery does not replace the existing 37 authoring/release requirements, Word review, real-backend testing, or user acceptance.
 
 ## Installation
 

@@ -1,0 +1,42 @@
+{
+  "runId": "replace_with_current_run_id",
+  "url": "http://127.0.0.1:REPLACE_PORT/index.html",
+  "localEntry": "REPLACE_WITH_CURRENT_SOURCE_ENTRY",
+  "expectedEntrySha256": "REPLACE_WITH_FROZEN_SHA256",
+  "outputDir": "REPLACE_WITH_CONFIRMED_ABSOLUTE_OUTPUT_DIRECTORY",
+  "outputLocationConfirmed": false,
+  "localAutomationAllowed": false,
+  "targetAccessDenied": false,
+  "playwrightModuleRoot": "REPLACE_WITH_DISCOVERED_EXISTING_MODULE_ROOT",
+  "browserChannel": "chrome",
+  "headless": true,
+  "viewport": {"width": 375, "height": 812},
+  "deviceScaleFactor": 2,
+  "locale": "zh-CN",
+  "timezoneId": "Asia/Shanghai",
+  "timeoutMs": 10000,
+  "states": [
+    {
+      "id": "S_LIST",
+      "ownerId": "RESERVATION_LIST",
+      "sourceIds": ["SRC_RESERVATION_LIST"],
+      "trigger": "从正常入口打开预约列表；本例字段须按实际产品改写",
+      "method": "normal_ui",
+      "actions": [],
+      "checks": [{"selector": "h1", "text": "预约管理"}]
+    },
+    {
+      "id": "S_FILTER_OPEN",
+      "ownerId": "RESERVATION_FILTER",
+      "sourceIds": ["SRC_RESERVATION_FILTER"],
+      "trigger": "点击可见筛选入口",
+      "method": "normal_ui",
+      "actions": [{"op": "click", "selector": "[data-open-filter]"}],
+      "outerScrollResetSelectors": ["html", "body"],
+      "checks": [
+        {"selector": "[data-filter-title]", "text": "筛选"},
+        {"selector": "[data-filter-apply]", "enabled": true}
+      ]
+    }
+  ]
+}

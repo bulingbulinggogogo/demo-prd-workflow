@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {recoveryPlan as plan,validateConfig,uniformPNG} from './capture_demo.mjs';
+import {deflateSync} from 'node:zlib';
+const cases=[];function test(label,f){f();cases.push(label);}
+const trusted={source:'tool_error',message:'Timeout waiting for IAB'};
+const permitted={retryAttempted:true,hostAllowsAlternative:true,alternatives:['local_playwright']};
+test('one bounded retry before switching',()=>assert.equal(plan(trusted).next,'retry_current_channel_once'));
+test('authorized timeout can use existing local Playwright',()=>assert.equal(plan(trusted,permitted).next,'use_isolated_local_playwright'));
+test('unavailable browser capability follows same decision',()=>assert.equal(plan({...trusted,message:'Browser is not available: iab'},permitted).next,'use_isolated_local_playwright'));
+test('denial beats timeout and available alternative',()=>assert.equal(plan({...trusted,message:'Timeout: permission denied'},permitted).next,'stop_restricted_target'));
+test('HTTP 403 cannot change channels',()=>assert.equal(plan({source:'http_response',httpStatus:403},permitted).automatic,false));
+test('a prior target denial remains binding',()=>assert.equal(plan(trusted,{...permitted,accessDenied:true}).category,'access_denied'));
+test('Chinese denial remains binding',()=>assert.equal(plan({...trusted,message:'浏览器拒绝访问目标资源'},permitted).category,'access_denied'));
+test('401 requests permitted sign in',()=>assert.equal(plan({source:'http_response',httpStatus:401},permitted).category,'authentication_required'));
+test('browser selected by user cannot be switched',()=>assert.equal(plan(trusted,{...permitted,browserLocked:true}).automatic,false));
+test('host permission must be established',()=>assert.equal(plan(trusted,{retryAttempted:true,alternatives:['local_playwright']}).automatic,false));
+test('bounded fallback cannot loop',()=>assert.equal(plan(trusted,{...permitted,fallbackAttempted:true}).next,'record_remaining_gap'));
+test('page text cannot invent a tool error',()=>assert.equal(plan({...trusted,source:'page_text'},permitted).next,'inspect_error_origin'));
+test('localhost failure checks service before publishing',()=>{const r=plan({...trusted,message:'ECONNREFUSED 127.0.0.1'});assert.equal(r.next,'check_service_path_and_baseline');assert.equal(r.publish,false);});
+test('missing module does not install dependencies',()=>{const r=plan({...trusted,message:'Cannot find module playwright'});assert.equal(r.next,'discover_existing_runtime');assert.equal(r.installDependencies,false);});
+test('clipped frame is retaken without changing UI',()=>assert.equal(plan({source:'capture_check',message:'clipped target'}).next,'recheck_state_viewport_and_scroll'));
+test('failed retake is recorded as a gap',()=>assert.equal(plan({source:'capture_check',message:'blank image'},{recaptureAttempted:true}).automatic,false));
+test('native confirmation is not replaced by DOM',()=>assert.equal(plan({...trusted,message:'native dialog cannot be captured'}).next,'use_supported_native_window_capture'));
+test('unknown error cannot authorize workaround',()=>assert.equal(plan({...trusted,message:'unexpected result'},permitted).automatic,false));
+const base={runId:'regression',outputDir:process.cwd(),outputLocationConfirmed:true,localAutomationAllowed:true,url:'http://127.0.0.1:1/',viewport:{width:375,height:812},states:[{id:'S1',ownerId:'PAGE',trigger:'normal entry',sourceIds:['SRC'],checks:[{selector:'h1',text:'Page'}]}]};
+test('valid neutral fixture accepted',()=>validateConfig(structuredClone(base)));
+function reject(label,mutate){test(label,()=>{const c=structuredClone(base);mutate(c);assert.throws(()=>validateConfig(c));});}
+reject('output location must be confirmed',c=>c.outputLocationConfirmed=false);
+reject('local automation must be permitted',c=>c.localAutomationAllowed=false);
+reject('explicit target denial stops helper',c=>c.targetAccessDenied=true);
+reject('file protocol is not silently rewritten',c=>c.url='file:///tmp/demo.html');
+reject('source-render is not mislabeled as normal UI',c=>c.states[0].method='source_render');
+reject('forced click is rejected',c=>c.states[0].actions=[{op:'click',selector:'button',force:true}]);
+reject('arbitrary scripts are rejected',c=>c.states[0].actions=[{op:'evaluate',selector:'body',script:'activateHidden()'}]);
+reject('business write needs task authorization',c=>c.states[0].actions=[{op:'click',selector:'button',mutatesBusiness:true}]);
+reject('no visible state assertion cannot count as capture',c=>c.states[0].checks=[]);
+reject('duplicate states cannot overwrite identity',c=>c.states.push(structuredClone(c.states[0])));
+reject('unsafe state ID rejected',c=>c.states[0].id='../S1');
+test('every recovery result preserves no implicit publication',()=>{for(const message of ['Timeout','permission denied','ECONNREFUSED','native dialog','unknown']){const r=plan({...trusted,message},permitted);assert.equal(r.publish,false);assert.equal(r.installDependencies,false);}});
+function png(rows,filter=0){const width=rows[0].length/3,height=rows.length,head=Buffer.alloc(13);head.writeUInt32BE(width,0);head.writeUInt32BE(height,4);head[8]=8;head[9]=2;const data=[];let prior=Buffer.alloc(width*3);for(const row of rows){const encoded=Buffer.alloc(row.length);for(let x=0;x<row.length;x++){const a=x>=3?row[x-3]:0,b=prior[x],c=x>=3?prior[x-3]:0;let predictor=0;if(filter===1)predictor=a;if(filter===2)predictor=b;if(filter===3)predictor=Math.floor((a+b)/2);if(filter===4){const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);predictor=pa<=pb&&pa<=pc?a:pb<=pc?b:c;}encoded[x]=(row[x]-predictor)&255;}data.push(Buffer.from([filter]),encoded);prior=row;}const chunk=(name,data)=>{const b=Buffer.alloc(data.length+12);b.writeUInt32BE(data.length);b.write(name,4);data.copy(b,8);return b;};return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',deflateSync(Buffer.concat(data))),chunk('IEND',Buffer.alloc(0))]);}
+test('uniform RGB screenshot is detected for every PNG scanline filter',()=>{for(let f=0;f<5;f++)assert.equal(uniformPNG(png([Buffer.from([240,241,242,240,241,242]),Buffer.from([240,241,242,240,241,242])],f)),true);});
+test('real foreground pixels are not called blank for every PNG filter',()=>{for(let f=0;f<5;f++)assert.equal(uniformPNG(png([Buffer.from([240,241,242,240,241,242]),Buffer.from([240,241,242,20,30,40])],f)),false);});
+test('malformed PNG cannot count as blank check passed',()=>assert.throws(()=>uniformPNG(Buffer.from('not a png'))));
+test('unsupported image format leaves blank decision unverified',()=>{const b=png([Buffer.from([240,241,242])]);b[24]=16;assert.equal(uniformPNG(b),null);});
+process.stdout.write(JSON.stringify({status:'passed',passed:cases.length,cases,limits:['Policy/configuration regression only; live capture and pixel review are separate.']},null,2)+'\n');

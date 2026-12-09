@@ -2,7 +2,7 @@
 name: demo-prd-workflow
 description: 将Demo正常入口可展示的功能整理为面向研发的图文表格Word PRD。先说明全局导航和工作区，再按真实页面、入口、下钻、表格列及交互逐层写；按真实层级逐层总分，共用规则定义一次并引用，正文只写产品交互、显示条件和业务结果，使用单层表格与原生列表；隐藏能力不纳入。另交独立确认页，用户以后明确要求时再生成修改版，历史文件互不覆盖。
 metadata:
-  version: 0.3.33
+  version: 0.3.34
 ---
 
 # Demo 转 PRD 工作流
@@ -16,6 +16,12 @@ metadata:
 实体类别与直接归属统一遵循[实体分类](references/entity-classification.md)，其他参考不得另起判定。维护[要求保留矩阵](references/requirements-implementation.json)、[变更与保留记录](references/version-changes.md)及逐问题修复记录，缺口保持未验。机器只核记录和已知错误，来源穷尽、产品语义和真实图像可读性仍逐项人工核验。
 
 先读取本轮范围、阶段、输出目录和已确认决定。用户只要讨论、Skill或模块树时，完成该阶段并停止；已授权完整PRD时继续制作有依据内容，不等待用户补规则。局部验证样稿只证明所测片段，不能替代已授权的完整交付；修复期间沿用未被用户撤回的范围和结构决定。历史案例不扩大授权。如需项目专用样式，从用户提供的样例确定适用范围。
+
+## 截图环境故障与自动恢复
+
+已授权采图时先读[截图通道诊断与自动恢复](references/browser-capture-recovery.md)。区分网页可达、浏览器控制和画面入画，按真实错误分类；连接/能力暂时不可用可有界重试，再使用当前环境允许且已安装的本地HTTP＋隔离Playwright/Chrome。明确访问拒绝、用户指定浏览器、登录与宿主限制优先，不能以切换通道绕过。GitHub不是采图前置，不自动安装依赖或公开发布。
+
+辅助入口`node scripts/capture_demo.mjs --classify JSON`给出有界下一步，`--config CONFIG`采集正常UI并逐张落盘。成功仅记待目视，不自动通过图证或Word验收。原生弹窗、源码呈现、受控故障及真实后台分别遵守既有取证边界。运行`scripts/browser_capture_regression.py`及真实浏览器正反例后再登记本轮适配结果。
 
 ## 成稿原则
 
